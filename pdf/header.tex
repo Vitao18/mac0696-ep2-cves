@@ -1,5 +1,27 @@
-% Faz todo bloco de código (destacado ou plano) quebrar linha em vez de estourar a margem.
-\usepackage{fvextra}
-\fvset{breaklines=true,breakanywhere=true,fontsize=\small}
-\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}
-\DefineVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere}
+% Identidade da disciplina e paginação do relatório.
+\definecolor{azul}{HTML}{173651}
+\definecolor{verde}{HTML}{006C67}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+
+\makeatletter
+\def\ps@ep{%
+  \def\@oddhead{\sffamily\small\color{azul}MAC0696\quad Cibersegurança e Privacidade\hfil IME-USP\quad 2026}%
+  \def\@oddfoot{\sffamily\small\color{azul}EP2\quad Vulnerabilidades de segurança\hfil\thepage}%
+  \let\@evenhead\@oddhead
+  \let\@evenfoot\@oddfoot}
+\pagestyle{ep}
+\renewcommand{\maketitle}{%
+  {\sffamily\bfseries\color{verde}Exercício-programa 2\par}
+  {\sffamily\bfseries\color{azul}\LARGE\raggedright\@title\par}
+  {\color{verde}\hrule height 1pt}\vspace{.7em}}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}%
+  {-1.1em}{.35em}{\sffamily\Large\bfseries\color{azul}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}%
+  {-1em}{.2em}{\sffamily\large\bfseries\color{verde}}}
+\makeatother
+
+% Mantém os trechos de código separados do texto ao redor.
+\fvset{fontsize=\small,xleftmargin=1em,frame=leftline,framesep=5pt,rulecolor=\color{verde}}
